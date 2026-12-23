@@ -1,6 +1,6 @@
 // service worker: بيخلي التطبيق يتثبت، وبيفتح من الكاش لو النت قطع.
 // بيانات الجسر مش بتتخزن — لازم تكون حيّة.
-const CACHE = 'afs-production-v1';
+const CACHE = 'afs-production-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', (event) => {
