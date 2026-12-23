@@ -1,6 +1,6 @@
 // service worker: بيخلي التطبيق يتثبت، وبيفتح من الكاش لو النت قطع.
 // بيانات الجسر مش بتتخزن — لازم تكون حيّة.
-const CACHE = 'afs-production-v6';
+const CACHE = 'afs-production-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('message', (event) => {
@@ -25,8 +25,10 @@ self.addEventListener('fetch', (event) => {
     if (url.origin !== self.location.origin) return;
     if (event.request.method !== 'GET') return;
 
+    // صفحات الـHTML بنجيبها من الشبكة بلا كاش، عشان التحديث يوصل من غير ما المستخدم يعمل حاجة.
+    const navigation = event.request.mode === 'navigate';
     event.respondWith(
-        fetch(event.request)
+        fetch(event.request, navigation ? { cache: 'no-store' } : undefined)
             .then((response) => {
                 const copy = response.clone();
                 caches.open(CACHE).then((cache) => cache.put(event.request, copy)).catch(() => {});
