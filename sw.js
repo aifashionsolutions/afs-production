@@ -1,7 +1,11 @@
 // service worker: بيخلي التطبيق يتثبت، وبيفتح من الكاش لو النت قطع.
 // بيانات الجسر مش بتتخزن — لازم تكون حيّة.
-const CACHE = 'afs-production-v2';
+const CACHE = 'afs-production-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+
+self.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'skip-waiting') self.skipWaiting();
+});
 
 self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
